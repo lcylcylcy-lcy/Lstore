@@ -115,8 +115,26 @@
   .detail-head .author{color:var(--sub);font-size:15px;margin:0}
   .detail-head .tagline{color:var(--sub);font-size:13.5px;margin:6px 0 0;line-height:1.5}
   .detail-head .actions{display:flex;align-items:center;gap:14px;margin-top:14px}
-  .detail-head .dots{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;
-    display:grid;place-items:center;font-weight:900;letter-spacing:0;font-size:11px}
+  .dots-wrap{position:relative;flex:none}
+  .dots-btn{width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--blue);color:#fff;
+    display:grid;place-items:center;font-weight:900;letter-spacing:1px;font-size:12px}
+  .dots-btn:active{opacity:.65}
+  .dots-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:252px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);padding:6px}
+  .dots-menu button,.dots-menu a{display:flex;align-items:center;gap:11px;width:100%;
+    text-align:left;padding:12px 12px;border-radius:11px;font-size:15px;font-weight:600;
+    color:var(--text);min-height:46px}
+  .dots-menu button:active,.dots-menu a:active{background:var(--pill)}
+  .dots-menu svg{flex:none;color:var(--blue)}
+  .dots-menu .menu-sub{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:1px}
+  .menu-toast{position:fixed;left:50%;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,12px);z-index:90;background:var(--text);color:var(--bg);
+    font-size:14px;font-weight:700;border-radius:999px;padding:11px 20px;opacity:0;
+    pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;
+    box-shadow:var(--shadow)}
+  .menu-toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.menu-toast{transition:none}}
   .info-strip{display:flex;margin:24px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
     padding:14px 0}
   .info-strip div{flex:1;text-align:center;padding:0 4px}
@@ -201,9 +219,6 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   /* ---------- share poster ---------- */
-  .share-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--card);
-    color:var(--blue);font-weight:800;font-size:14.5px;border-radius:999px;padding:9px 18px;min-height:40px}
-  .share-btn:active{opacity:.6}
   .detail-head .actions{flex-wrap:wrap}
   .sheet-back{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
     display:flex;align-items:flex-end;justify-content:center}
@@ -222,7 +237,7 @@
   .theme-chip.on{border-color:var(--blue);color:var(--blue)}
   .theme-chip i{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid var(--line)}
   .poster-box{position:relative;border-radius:18px;overflow:hidden;background:var(--card);
-    aspect-ratio:3/4;max-height:58dvh;margin:0 auto;width:min(100%,calc(58dvh*0.75))}
+    aspect-ratio:9/16;max-height:60dvh;margin:0 auto;width:min(100%,calc(60dvh*0.5625))}
   .poster-box img{width:100%;height:100%;object-fit:contain}
   .poster-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);
     font-size:15px;font-weight:600;background:var(--card)}
@@ -244,7 +259,7 @@
   <div class="sheet">
     <div class="grab"></div>
     <div class="sheet-head">
-      <div><h2 id="share-title">分享圖</h2><p>1080 × 1440 · 適合 LINE、IG 貼文與限動裁切</p></div>
+      <div><h2 id="share-title">分享圖</h2><p>1080 × 1920 · IG 限時動態 9:16</p></div>
       <button class="sheet-x" data-share-act="close" aria-label="關閉">✕</button>
     </div>
     <div class="theme-row" role="group" aria-label="分享圖樣式">
@@ -262,9 +277,11 @@
       <button data-share-act="download" id="btn-download">下載 PNG</button>
       <button data-share-act="copy">複製連結</button>
     </div>
-    <p class="sheet-hint">朋友掃描圖上的 QR code 就能直接免費遊玩。<br>在 iPhone 上也可以長按上方圖片，儲存到相簿。</p>
+    <p class="sheet-hint">上下已留安全區，發 IG 限動不會被帳號列和回覆區擋住。<br>朋友掃描圖上的 QR code 就能直接免費遊玩；在 iPhone 上也可以長按上方圖片，儲存到相簿。</p>
   </div>
 </div>
+
+<div class="menu-toast" id="menu-toast" aria-live="polite"></div>
 
 <div class="tabbar"><nav>
   <button id="tab-today" data-tab="today">
@@ -414,9 +431,18 @@ function renderDetail(g){
     +'<h1>'+esc(g.name)+'</h1><p class="author">lcy</p>'
     +'<p class="tagline">'+esc(g.tagline)+'</p>'
     +'<div class="actions"><a class="get solid" href="'+g.play+'" target="_blank" rel="noopener">取得</a>'
-    +'<button class="share-btn" data-share="'+g.id+'" aria-label="生成 '+esc(g.name)+' 分享圖">'
-    +'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>生成分享圖</button>'
-    +'<a class="dots" href="'+g.repo+'" target="_blank" rel="noopener" aria-label="GitHub 原始碼">•••</a></div>'
+    +'<span class="dots-wrap"><button class="dots-btn" data-dots="1" aria-haspopup="menu" aria-expanded="false" aria-label="更多選項">•••</button>'
+    +'<span class="dots-menu hidden" id="dots-menu" role="menu">'
+    +'<button role="menuitem" data-menu-act="share" data-id="'+g.id+'">'
+    +'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>'
+    +'<span>生成分享圖<span class="menu-sub">IG 限時動態 9:16</span></span></button>'
+    +'<button role="menuitem" data-menu-act="copy" data-id="'+g.id+'">'
+    +'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+    +'<span>複製遊戲連結</span></button>'
+    +'<a role="menuitem" href="'+g.repo+'" target="_blank" rel="noopener" data-menu-act="repo">'
+    +'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>'
+    +'<span>GitHub 原始碼</span></a>'
+    +'</span></span></div>'
     +'</div></div>';
 
   h+='<div class="info-strip">'
@@ -558,7 +584,15 @@ document.addEventListener('click',function(e){
   var t=e.target;
   function closest(sel){ return t.closest?t.closest(sel):null; }
   var el;
-  if(el=closest('[data-share]')){ openShare(el.getAttribute('data-share')); }
+  if(el=closest('[data-dots]')){ toggleDotsMenu(); }
+  else if(el=closest('[data-menu-act]')){
+    var mact=el.getAttribute('data-menu-act'), mid=el.getAttribute('data-id');
+    closeDotsMenu();
+    if(mact==='share') openShare(mid);
+    else if(mact==='copy') copyPlayLink(byId(mid),showMenuToast);
+    /* repo 是一般連結，照常開啟新分頁 */
+  }
+  else if(el=closest('[data-share]')){ openShare(el.getAttribute('data-share')); }
   else if(el=closest('[data-share-theme]')){
     shareTheme=el.getAttribute('data-share-theme');
     document.querySelectorAll('[data-share-theme]').forEach(function(c){
@@ -571,7 +605,7 @@ document.addEventListener('click',function(e){
     if(act==='close') closeShare();
     else if(act==='share') sharePoster();
     else if(act==='download') downloadPoster();
-    else if(act==='copy') copyPlayLink();
+    else if(act==='copy') copyPlayLink(shareGame,function(m){shareToast(m)});
   }
   else if(t.id==='share-sheet'){ closeShare(); }
   else if(el=closest('[data-open]')){ openGame(el.getAttribute('data-open')); }
@@ -582,6 +616,7 @@ document.addEventListener('click',function(e){
   else if(el=closest('[data-tab]')){
     if(el.getAttribute('data-tab')==='search') focusSearch(); else goHome();
   }
+  if(!closest('.dots-wrap')) closeDotsMenu();
 });
 document.addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.key!==' ') return;
@@ -664,7 +699,9 @@ function drawQR(ctx,text,x,y,size){
 }
 
 function buildPoster(g,theme){
-  var W=1080,H=1440,PAD=64,CW=W-PAD*2;
+  /* IG 限時動態 9:16；重要內容只放在 y=260..1640，
+     上方避開限動帳號列、下方避開回覆區 */
+  var W=1080,H=1920,PAD=72,CW=W-PAD*2;
   var accent=ACCENTS[g.id]||["#5e5ce6","#ff6482"];
   var light = theme==='light';
   var ink = light? '#1d1d1f' : '#ffffff';
@@ -679,12 +716,12 @@ function buildPoster(g,theme){
     var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
     var ctx=cv.getContext('2d');
 
-    /* 背景：預覽圖模糊打底 + 主題色罩 */
+    /* 背景：預覽圖模糊打底 + 主題色罩（滿版，安全區也只是背景） */
     ctx.fillStyle= light? '#f5f5f7' : '#0d0d13'; ctx.fillRect(0,0,W,H);
     if(shots[0]){
       ctx.save();
-      try{ ctx.filter='blur(70px) saturate(1.5) brightness('+(light?1.25:0.62)+')'; }catch(e){}
-      drawCover(ctx,shots[0],-140,-140,W+280,H+280,0);
+      try{ ctx.filter='blur(80px) saturate(1.5) brightness('+(light?1.25:0.62)+')'; }catch(e){}
+      drawCover(ctx,shots[0],-160,-160,W+320,H+320,0);
       ctx.restore();
     }
     if(theme==='vivid'){
@@ -698,96 +735,95 @@ function buildPoster(g,theme){
     else { veil.addColorStop(0,'rgba(10,10,16,.38)'); veil.addColorStop(.6,'rgba(10,10,16,.72)'); veil.addColorStop(1,'rgba(10,10,16,.94)'); }
     ctx.fillStyle=veil; ctx.fillRect(0,0,W,H);
 
-    /* 頂欄：Lstore + 免費徽章 */
+    /* 頂欄（安全區下緣起）：Lstore + 免費徽章 */
     ctx.textBaseline='alphabetic';
-    rr(ctx,PAD,52,238,62,31); ctx.fillStyle=cardBg; ctx.fill();
-    drawCover(ctx,lstoreIcon,PAD+11,63,40,40,11);
-    ctx.fillStyle=ink; ctx.font=font(800,32); ctx.textAlign='left';
-    ctx.fillText('Lstore',PAD+64,95);
+    rr(ctx,PAD,268,252,66,33); ctx.fillStyle=cardBg; ctx.fill();
+    drawCover(ctx,lstoreIcon,PAD+12,280,42,42,12);
+    ctx.fillStyle=ink; ctx.font=font(800,34); ctx.textAlign='left';
+    ctx.fillText('Lstore',PAD+68,313);
     var badge='免費 · 免安裝';
-    ctx.font=font(800,28);
-    var bw=ctx.measureText(badge).width+52;
+    ctx.font=font(800,30);
+    var bw=ctx.measureText(badge).width+56;
     var bg2=ctx.createLinearGradient(W-PAD-bw,0,W-PAD,0);
     bg2.addColorStop(0,accent[0]); bg2.addColorStop(1,accent[1]);
-    rr(ctx,W-PAD-bw,52,bw,62,31); ctx.fillStyle=bg2; ctx.fill();
+    rr(ctx,W-PAD-bw,268,bw,66,33); ctx.fillStyle=bg2; ctx.fill();
     ctx.fillStyle='#fff'; ctx.textAlign='center';
-    ctx.fillText(badge,W-PAD-bw/2,94);
+    ctx.fillText(badge,W-PAD-bw/2,312);
 
     /* 遊戲 icon + 名稱 + 作者 */
     ctx.save();
-    ctx.shadowColor='rgba(0,0,0,.38)'; ctx.shadowBlur=36; ctx.shadowOffsetY=14;
-    drawCover(ctx,icon,PAD,150,188,188,44);
+    ctx.shadowColor='rgba(0,0,0,.38)'; ctx.shadowBlur=38; ctx.shadowOffsetY=15;
+    drawCover(ctx,icon,PAD,376,200,200,47);
     ctx.restore();
-    var tx=PAD+224, tw=W-PAD-tx;
-    var nameSize=72;
+    var tx=PAD+238, tw=W-PAD-tx;
+    var nameSize=78;
     ctx.textAlign='left';
     do{ ctx.font=font(800,nameSize); nameSize-=4; }
-    while(ctx.measureText(g.name).width>tw && nameSize>34);
+    while(ctx.measureText(g.name).width>tw && nameSize>36);
     ctx.fillStyle=ink;
-    ctx.fillText(g.name,tx,228);
-    ctx.font=font(700,33); ctx.fillStyle= light? accent[0] : '#fff';
-    ctx.fillText('lcy',tx,282);
+    ctx.fillText(g.name,tx,456);
+    ctx.font=font(700,35); ctx.fillStyle= light? accent[0] : '#fff';
+    ctx.fillText('lcy',tx,512);
     var lcyW=ctx.measureText('lcy').width;
-    ctx.font=font(500,30); ctx.fillStyle=sub;
-    ctx.fillText(' · 218 家族',tx+lcyW,282);
+    ctx.font=font(500,32); ctx.fillStyle=sub;
+    ctx.fillText(' · 218 家族',tx+lcyW,512);
     /* 分類小徽章 */
     var pills=[g.genre,g.age+' 歲','網頁遊戲'], px=tx;
-    ctx.font=font(700,26);
+    ctx.font=font(700,27);
     pills.forEach(function(p){
-      var w=ctx.measureText(p).width+38;
-      rr(ctx,px,306,w,46,23); ctx.fillStyle=cardBg; ctx.fill();
-      ctx.fillStyle=ink; ctx.textAlign='center'; ctx.fillText(p,px+w/2,338);
+      var w=ctx.measureText(p).width+40;
+      rr(ctx,px,530,w,48,24); ctx.fillStyle=cardBg; ctx.fill();
+      ctx.fillStyle=ink; ctx.textAlign='center'; ctx.fillText(p,px+w/2,563);
       px+=w+14;
     });
     ctx.textAlign='left';
 
     /* 標語 */
-    ctx.font=font(800,40); ctx.fillStyle=ink;
+    ctx.font=font(800,44); ctx.fillStyle=ink;
     var tagLines=wrapLines(ctx,g.tagline,CW,2);
-    tagLines.forEach(function(l,i){ ctx.fillText(l,PAD,404+i*52); });
-    var previewY=404+tagLines.length*52+14;
+    tagLines.forEach(function(l,i){ ctx.fillText(l,PAD,656+i*58); });
+    var previewY=656+tagLines.length*58+6;
+    var previewBottom=1246;
 
-    /* 預覽截圖 */
+    /* 預覽截圖：高度依標語行數伸縮，底部固定留給介紹＋QR 卡 */
     ctx.save();
-    ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=34; ctx.shadowOffsetY=12;
-    /* 預覽區高度依標語行數伸縮，底部固定留給介紹＋QR 卡，絕不重疊 */
-    var previewH=1024-previewY;
+    ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=36; ctx.shadowOffsetY=13;
+    var previewH=previewBottom-previewY;
     if(g.land||g.wide){
-      var mainH=previewH-212;
-      drawCover(ctx,shots[0],PAD,previewY,CW,mainH,30);
+      var thumbH=Math.round(previewH*0.32), mainH=previewH-thumbH-18;
+      drawCover(ctx,shots[0],PAD,previewY,CW,mainH,32);
       var tw2=(CW-20)/2;
-      drawCover(ctx,shots[1]||shots[0],PAD,previewY+mainH+16,tw2,196,24);
-      drawCover(ctx,shots[2]||shots[0],PAD+tw2+20,previewY+mainH+16,tw2,196,24);
+      drawCover(ctx,shots[1]||shots[0],PAD,previewY+mainH+18,tw2,thumbH,26);
+      drawCover(ctx,shots[2]||shots[0],PAD+tw2+20,previewY+mainH+18,tw2,thumbH,26);
     }else{
       var pw=(CW-36)/3;
       for(var i=0;i<3;i++)
-        drawCover(ctx,shots[i]||shots[0],PAD+i*(pw+18),previewY,pw,previewH,26,0.18);
+        drawCover(ctx,shots[i]||shots[0],PAD+i*(pw+18),previewY,pw,previewH,28,0.16);
     }
     ctx.restore();
 
     /* 介紹摘錄 */
-    var descY=1082;
-    ctx.font=font(500,30); ctx.fillStyle=sub;
+    ctx.font=font(500,32); ctx.fillStyle=sub;
     var excerpt=g.desc.replace(/\n/g,' ');
-    wrapLines(ctx,excerpt,CW,2).forEach(function(l,i){ ctx.fillText(l,PAD,descY+i*44); });
+    wrapLines(ctx,excerpt,CW,2).forEach(function(l,i){ ctx.fillText(l,PAD,1306+i*46); });
 
-    /* 底部 QR 卡 */
-    var cardY=H-64-208;
+    /* 底部 QR 卡（結束於 y=1632，避開限動回覆區） */
+    var cardY=1382, cardH=250;
     ctx.save();
-    ctx.shadowColor='rgba(0,0,0,.28)'; ctx.shadowBlur=30; ctx.shadowOffsetY=10;
-    rr(ctx,PAD,cardY,CW,208,32); ctx.fillStyle=cardBg; ctx.fill();
+    ctx.shadowColor='rgba(0,0,0,.28)'; ctx.shadowBlur=32; ctx.shadowOffsetY=11;
+    rr(ctx,PAD,cardY,CW,cardH,36); ctx.fillStyle=cardBg; ctx.fill();
     ctx.restore();
-    drawQR(ctx,g.play,PAD+28,cardY+24,160);
-    var qx=PAD+220;
-    ctx.fillStyle=ink; ctx.font=font(800,42);
-    ctx.fillText('掃碼免費玩',qx,cardY+78);
-    ctx.font=font(600,29); ctx.fillStyle= light? accent[0] : 'rgba(255,255,255,.92)';
-    wrapLines(ctx,g.play.replace('https://',''),W-PAD-qx-28,2)
-      .forEach(function(l,i){ ctx.fillText(l,qx,cardY+126+i*38); });
-    ctx.font=font(500,25); ctx.fillStyle=sub;
-    /* 連結佔兩行時省略小字，避免重疊 */
-    if(ctx.measureText(g.play.replace('https://','')).width<=W-PAD-qx-28)
-      ctx.fillText('在 Lstore 發現更多 lcy 的遊戲',qx,cardY+172);
+    drawQR(ctx,g.play,PAD+32,cardY+32,186);
+    var qx=PAD+252;
+    ctx.fillStyle=ink; ctx.font=font(800,46);
+    ctx.fillText('掃碼免費玩',qx,cardY+92);
+    ctx.font=font(600,31); ctx.fillStyle= light? accent[0] : 'rgba(255,255,255,.92)';
+    var linkText=g.play.replace('https://','');
+    var linkLines=wrapLines(ctx,linkText,W-PAD-qx-32,2);
+    linkLines.forEach(function(l,i){ ctx.fillText(l,qx,cardY+144+i*40); });
+    ctx.font=font(500,27); ctx.fillStyle=sub;
+    if(linkLines.length<2)
+      ctx.fillText('在 Lstore 發現更多 lcy 的遊戲',qx,cardY+198);
 
     return new Promise(function(res){ cv.toBlob(res,'image/png'); });
   });
@@ -828,12 +864,12 @@ function closeShare(){
   document.body.style.overflow='';
 }
 function posterFile(){
-  return new File([shareBlob],shareGame.short+'-Lstore分享圖.png',{type:'image/png'});
+  return new File([shareBlob],shareGame.short+'-IG限動分享圖.png',{type:'image/png'});
 }
 function downloadPoster(){
   if(!shareBlob) return;
   var a=document.createElement('a');
-  a.href=shareURL; a.download=shareGame.short+'-Lstore分享圖.png';
+  a.href=shareURL; a.download=shareGame.short+'-IG限動分享圖.png';
   document.body.appendChild(a); a.click(); a.remove();
   shareToast('已下載分享圖');
 }
@@ -854,23 +890,43 @@ function sharePoster(){
     shareToast('此瀏覽器不支援直接分享，已改為下載圖片');
   }
 }
-function copyPlayLink(){
-  if(!shareGame) return;
-  function done(){ shareToast('遊戲連結已複製'); }
+function toggleDotsMenu(){
+  var menu=document.getElementById('dots-menu'); if(!menu) return;
+  var open=menu.classList.toggle('hidden')===false;
+  var btn=document.querySelector('[data-dots]');
+  if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function closeDotsMenu(){
+  var menu=document.getElementById('dots-menu'); if(!menu) return;
+  menu.classList.add('hidden');
+  var btn=document.querySelector('[data-dots]');
+  if(btn) btn.setAttribute('aria-expanded','false');
+}
+var menuToastTimer=null;
+function showMenuToast(msg){
+  var t=document.getElementById('menu-toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(menuToastTimer);
+  menuToastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
+}
+function copyPlayLink(g,notify){
+  if(!g) return;
+  notify=notify||showMenuToast;
+  function done(){ notify('遊戲連結已複製'); }
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(shareGame.play).then(done).catch(function(){fallback();});
+    navigator.clipboard.writeText(g.play).then(done).catch(function(){fallback();});
   }else fallback();
   function fallback(){
     var ta=document.createElement('textarea');
-    ta.value=shareGame.play; ta.style.position='fixed'; ta.style.opacity='0';
+    ta.value=g.play; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); done(); }
-    catch(e){ shareToast(shareGame.play); }
+    catch(e){ notify(g.play); }
     ta.remove();
   }
 }
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape') closeShare();
+  if(e.key==='Escape'){ closeShare(); closeDotsMenu(); }
 });
 
 route();
