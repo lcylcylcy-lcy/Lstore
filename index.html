@@ -259,6 +259,12 @@
     border-radius:18px;padding:14px 16px;margin:14px 0 4px;color:var(--text)!important;box-shadow:var(--shadow)}
   .get-banner b{font-size:16px}.get-banner span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
   .get-banner .go{background:var(--blue);color:#fff;font-weight:800;padding:7px 16px;border-radius:999px;flex:none}
+  .detail-head .actions{gap:10px;margin-top:12px;flex-wrap:nowrap}
+  .dl-row{display:inline-flex;gap:10px;align-items:center;margin-top:0}
+  .dl-btn{padding:8px 26px;font-size:15px;white-space:nowrap}
+  .dl-btn.alt{padding:8px 18px}
+  .dots-btn{width:34px;height:34px;min-height:34px;background:var(--pill);color:var(--blue);font-size:13px}
+  .dl-note{margin-top:10px}
 </style>
 </head>
 <body>
@@ -410,13 +416,18 @@ function platform(){var ua=navigator.userAgent||'';
   if(/Android/i.test(ua))return 'android'; return 'other';}
 function dlButtons(g){
   var p=platform(),h='<div class="dl-row">';
-  if(p==='ios')h+='<a class="dl-btn" href="profiles/'+g.id+'.mobileconfig">下載安裝到主畫面</a>';
-  else if(p==='android')h+='<a class="dl-btn" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/games-v1.1/'+g.id+'.apk">下載 Android 版</a>';
-  else h+='<a class="dl-btn" href="download.html">下載 Lstore</a>';
+  if(p==='ios')h+='<a class="dl-btn" href="profiles/'+g.id+'.mobileconfig">取得</a>';
+  else if(p==='android'){var tag={cyparty:'games-v1.2',osega:'games-v1.2',ailing:'ailing-v1.2',pvz218:'pvz-v1.2'}[g.id]||'games-v1.1';
+    h+='<a class="dl-btn" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/'+tag+'/'+g.id+'.apk">下載</a>';}
+  else h+='<a class="dl-btn" href="download.html">取得</a>';
   h+='<a class="dl-btn alt" href="'+g.play+'" target="_blank" rel="noopener">立即遊玩</a></div>';
-  if(p==='ios')h+='<div class="dl-note">下載後到「設定」最上方完成安裝，8 分鐘內要裝好。</div>';
-  if(p==='android')h+='<div class="dl-note">下載完成後點通知即可安裝；第一次需允許「安裝未知應用程式」。</div>';
   return h;
+}
+function dlNote(){
+  var p=platform();
+  if(p==='ios')return '<div class="dl-note">點「取得」下載描述檔，再到「設定」最上方完成安裝，8 分鐘內要裝好。</div>';
+  if(p==='android')return '<div class="dl-note">下載完成後點通知即可安裝；第一次需允許「安裝未知應用程式」。</div>';
+  return '';
 }
 function renderHome(){
   view='home';
@@ -467,7 +478,7 @@ function renderDetail(g){
   h+='<div class="detail-head"><img src="'+g.icon+'" alt="'+esc(g.name)+' 圖示"><div>'
     +'<h1>'+esc(g.name)+'</h1><p class="author">lcy</p>'
     +'<p class="tagline">'+esc(g.tagline)+'</p>'
-    +'<div class="actions">'
+    +'<div class="actions">'+dlButtons(g)
     +'<span class="dots-wrap"><button class="dots-btn" data-dots="1" aria-haspopup="menu" aria-expanded="false" aria-label="更多選項">•••</button>'
     +'<span class="dots-menu hidden" id="dots-menu" role="menu">'
     +'<button role="menuitem" data-menu-act="share" data-id="'+g.id+'">'
@@ -479,7 +490,7 @@ function renderDetail(g){
     +'<a role="menuitem" href="'+g.repo+'" target="_blank" rel="noopener" data-menu-act="repo">'
     +'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>'
     +'<span>GitHub 原始碼</span></a>'
-    +'</span></span></div>'+dlButtons(g)
+    +'</span></span></div>'+dlNote()
     +'</div></div>';
 
   h+='<div class="info-strip">'
