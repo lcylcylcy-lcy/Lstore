@@ -445,7 +445,10 @@ function renderHome(){
   h+='<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
     +'<input id="q" type="search" placeholder="搜尋 Lstore 的遊戲" value="'+esc(query)+'"></label>';
 
-  h+='<a class="get-banner" href="download.html"><span><b>把 Lstore 裝到手機</b><span>iPhone 描述檔 / Android APK，點開就能逛、就能玩</span></span><span class="go">取得</span></a>';
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  if(!isStandalone){
+    h+='<a class="get-banner" href="download.html"><span><b>把 Lstore 裝到手機</b><span>iPhone 描述檔 / Android APK，點開就能逛、就能玩</span></span><span class="go">取得</span></a>';
+  }
   h+='<div class="featured" role="button" tabindex="0" data-open="'+feat.id+'" aria-label="精選遊戲 '+esc(feat.name)+'">'
     +'<div class="art" style="background-image:url('+feat.icon+')"></div><div class="veil"></div>'
     +'<div class="meta"><div class="kicker">精選遊戲</div><h2>'+esc(feat.name)+'</h2>'
