@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Lstore 官方下載中心：iOS 描述檔與 Android APK，把 Lstore 和每一款遊戲安裝到手機主畫面。">
+<title>Lstore 官方下載中心</title>
+<style>
+  :root{
+    --bg:#0b0b12; --card:#171724; --card2:#1e1e30; --text:#f5f5fa; --muted:#a7a7bd;
+    --accent:#5e5ce6; --accent2:#ff6482; --line:rgba(255,255,255,.09); --ok:#30d158;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(94,92,230,.45),transparent 60%),
+       radial-gradient(700px 420px at 0% 0%,rgba(255,100,130,.28),transparent 55%),var(--bg);
+       color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+       line-height:1.55;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-size:32px;font-weight:800;
+        background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 28px rgba(94,92,230,.45)}
+  h1{font-size:30px;margin:0}
+  .sub{color:var(--muted);margin:2px 0 0}
+  .hero{margin:26px 0 8px;font-size:17px}
+  .hero b{color:#fff}
+  section{margin-top:30px}
+  h2{font-size:20px;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+        border-radius:20px;padding:18px}
+  .card.recommended{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 34px rgba(94,92,230,.28)}
+  .badge{display:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent);
+         padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .recommended .badge{display:inline-block}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;color:#fff;
+       background:linear-gradient(135deg,var(--accent),#7d7aff);padding:13px 16px;border-radius:14px}
+  .btn:active{transform:scale(.99)}
+  .btn.secondary{background:rgba(255,255,255,.09);color:var(--text)}
+  .btn.disabled{background:rgba(255,255,255,.07);color:var(--muted);pointer-events:none}
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .game{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);
+        border-radius:18px;padding:14px}
+  .icon{width:54px;height:54px;flex:0 0 54px;border-radius:14px;display:grid;place-items:center;
+        font-weight:800;font-size:19px;color:#fff}
+  .game .meta{flex:1;min-width:0}
+  .game .name{font-weight:700}
+  .game .tag{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .game .actions{display:flex;gap:7px;margin-top:9px}
+  .chip{font-size:13px;font-weight:700;text-decoration:none;padding:7px 12px;border-radius:999px;
+        background:rgba(94,92,230,.22);color:#c9c8ff}
+  .chip.play{background:rgba(255,255,255,.09);color:var(--text)}
+  ol{color:var(--muted);padding-left:22px;margin:8px 0}
+  ol b{color:var(--text)}
+  .note{color:var(--muted);font-size:13.5px}
+  .note b{color:var(--text)}
+  footer{margin-top:42px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:#c9c8ff}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="logo">L</div>
+    <div>
+      <h1>Lstore 官方下載中心</h1>
+      <p class="sub">lcy 開發 · 免費遊戲商店</p>
+    </div>
+  </div>
+
+  <p class="hero">把 <b>Lstore</b> 安裝到手機主畫面，點開就能逛商店、玩所有遊戲。iOS 用<b>描述檔</b>安裝，Android 用 <b>APK</b> 安裝。</p>
+
+  <section>
+    <h2>安裝 Lstore</h2>
+    <div class="grid">
+      <div class="card" id="ios-card">
+        <h3>iPhone / iPad<span class="badge">你的裝置</span></h3>
+        <p>下載描述檔後到「設定」完成安裝，主畫面會出現 Lstore 圖示，全螢幕開啟商店。</p>
+        <a class="btn" href="profiles/lstore.mobileconfig">下載 iOS 描述檔</a>
+      </div>
+      <div class="card" id="android-card">
+        <h3>Android<span class="badge">你的裝置</span></h3>
+        <p>下載 APK 後直接安裝，Lstore 會像一般 App 一樣出現在主畫面。</p>
+        <a class="btn disabled" href="#" aria-disabled="true">Android APK 製作中</a>
+      </div>
+      <div class="card">
+        <h3>直接在瀏覽器玩</h3>
+        <p>不用安裝，開啟 Lstore 商店頁就能立刻遊玩全部遊戲。</p>
+        <a class="btn secondary" href="./">開啟 Lstore 商店</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>單獨下載每一款遊戲</h2>
+    <div class="games" id="games"></div>
+    <p class="note" style="margin-top:12px">想一次裝好全部 6 款？<a class="chip" href="profiles/all-games.mobileconfig">下載「全部遊戲」iOS 描述檔</a></p>
+  </section>
+
+  <section>
+    <h2>iOS 安裝步驟</h2>
+    <ol>
+      <li>用 <b>Safari</b> 開這個頁面，點「下載 iOS 描述檔」，再點<b>允許</b>。</li>
+      <li>打開<b>「設定」</b>，點最上方<b>「已下載描述檔」</b>。</li>
+      <li>點右上角<b>「安裝」</b>，輸入手機密碼，再點一次<b>「安裝」</b>。</li>
+      <li>回到主畫面，點 Lstore 圖示開始玩。下載後請在 8 分鐘內安裝，逾時要重新下載。</li>
+    </ol>
+    <p class="note"><b>關於「未驗證」：</b>描述檔尚未簽署，iOS 會顯示未驗證，這是正常標示。這個描述檔只在主畫面加入圖示，不會修改系統設定，隨時可以長按圖示移除，或到「設定 → 一般 → VPN 與裝置管理」移除描述檔。</p>
+  </section>
+
+  <section>
+    <h2>Android 安裝步驟</h2>
+    <ol>
+      <li>APK 上線後，在這裡點「下載 Android APK」。</li>
+      <li>開啟下載好的 APK，依提示允許瀏覽器「安裝未知應用程式」。</li>
+      <li>點<b>「安裝」</b>，完成後主畫面就會出現 Lstore。</li>
+    </ol>
+  </section>
+
+  <footer>
+    Lstore · <a href="./">回到商店</a> · 遊戲內容需要網路連線，更新會自動生效，不必重新安裝。
+  </footer>
+</main>
+<script>
+var GAMES = [
+  {id:"cyparty", name:"cyparty", tag:"3D 瑪利歐派對式大富翁", icon:"cy", color:"#f59e0b",
+   play:"https://lcylcylcy-lcy.github.io/cy-party/"},
+  {id:"ailing", name:"艾陵模擬器", tag:"當 218 班導艾陵，判決全班", icon:"艾陵", color:"#16a34a",
+   play:"https://lcylcylcy-lcy.github.io/ailing-simulator/"},
+  {id:"218fs", name:"218FS", tag:"218 家族攜手闖關的動作 Roguelite", icon:"218", color:"#dc2626",
+   play:"https://lcylcylcy-lcy.github.io/218FS/"},
+  {id:"momolove", name:"戀與深川", tag:"3D 互動戀愛模擬器", icon:"戀", color:"#db2777",
+   play:"https://lcylcylcy-lcy.github.io/momolove/"},
+  {id:"osega", name:"Osega", tag:"橫屏節奏遊戲，譜面無限", icon:"Os", color:"#2563eb",
+   play:"https://lcylcylcy-lcy.github.io/osega/"},
+  {id:"pvz218", name:"218PVZ", tag:"218 家族變身植物，守住家園", icon:"PVZ", color:"#65a30d",
+   play:"https://lcylcylcy-lcy.github.io/PVZ218/"}
+];
+var box = document.getElementById("games");
+GAMES.forEach(function(g){
+  var el = document.createElement("div");
+  el.className = "game";
+  el.innerHTML =
+    '<div class="icon" style="background:' + g.color + '">' + g.icon + '</div>' +
+    '<div class="meta"><div class="name">' + g.name + '</div>' +
+    '<div class="tag">' + g.tag + '</div>' +
+    '<div class="actions">' +
+      '<a class="chip" href="profiles/' + g.id + '.mobileconfig">iOS 下載</a>' +
+      '<a class="chip play" href="' + g.play + '">立即遊玩</a>' +
+    '</div></div>';
+  box.appendChild(el);
+});
+var ua = navigator.userAgent || "";
+if (/iPhone|iPad|iPod/.test(ua)) document.getElementById("ios-card").classList.add("recommended");
+if (/Android/.test(ua)) document.getElementById("android-card").classList.add("recommended");
+</script>
+</body>
+</html>
