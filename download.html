@@ -3,159 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Lstore 官方下載中心：iOS 描述檔與 Android APK，把 Lstore 和每一款遊戲安裝到手機主畫面。">
-<title>Lstore 官方下載中心</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Lstore 官方下載中心：把 Lstore 安裝到手機主畫面，iPhone 用描述檔，Android 用 APK。">
+<meta name="theme-color" content="#0b0b10">
+<title>下載 Lstore｜官方下載中心</title>
 <style>
   :root{
-    --bg:#0b0b12; --card:#171724; --card2:#1e1e30; --text:#f5f5fa; --muted:#a7a7bd;
-    --accent:#5e5ce6; --accent2:#ff6482; --line:rgba(255,255,255,.09); --ok:#30d158;
+    --bg:#ffffff; --card:#f5f5f7; --text:#1d1d1f; --sub:#6e6e73;
+    --line:#e5e5ea; --blue:#007aff; --pill:#eef0f6;
+    --shadow:0 10px 30px rgba(0,0,0,.14);
+    --grad:linear-gradient(135deg,#5e5ce6,#bf5af2 55%,#ff6482);
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(94,92,230,.45),transparent 60%),
-       radial-gradient(700px 420px at 0% 0%,rgba(255,100,130,.28),transparent 55%),var(--bg);
-       color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-       line-height:1.55;-webkit-font-smoothing:antialiased}
-  main{max-width:880px;margin:0 auto;padding:28px 18px 64px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .logo{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-size:32px;font-weight:800;
-        background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 28px rgba(94,92,230,.45)}
-  h1{font-size:30px;margin:0}
-  .sub{color:var(--muted);margin:2px 0 0}
-  .hero{margin:26px 0 8px;font-size:17px}
-  .hero b{color:#fff}
-  section{margin-top:30px}
-  h2{font-size:20px;margin:0 0 12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
-        border-radius:20px;padding:18px}
-  .card.recommended{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 34px rgba(94,92,230,.28)}
-  .badge{display:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent);
-         padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
-  .recommended .badge{display:inline-block}
-  .card h3{margin:0 0 6px;font-size:17px}
-  .card p{margin:0 0 14px;color:var(--muted);font-size:14px}
-  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;color:#fff;
-       background:linear-gradient(135deg,var(--accent),#7d7aff);padding:13px 16px;border-radius:14px}
-  .btn:active{transform:scale(.99)}
-  .btn.secondary{background:rgba(255,255,255,.09);color:var(--text)}
-  .btn.disabled{background:rgba(255,255,255,.07);color:var(--muted);pointer-events:none}
-  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-  .game{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);
-        border-radius:18px;padding:14px}
-  .icon{width:54px;height:54px;flex:0 0 54px;border-radius:14px;display:grid;place-items:center;
-        font-weight:800;font-size:19px;color:#fff}
-  .game .meta{flex:1;min-width:0}
-  .game .name{font-weight:700}
-  .game .tag{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .game .actions{display:flex;gap:7px;margin-top:9px}
-  .chip{font-size:13px;font-weight:700;text-decoration:none;padding:7px 12px;border-radius:999px;
-        background:rgba(94,92,230,.22);color:#c9c8ff}
-  .chip.play{background:rgba(255,255,255,.09);color:var(--text)}
-  ol{color:var(--muted);padding-left:22px;margin:8px 0}
-  ol b{color:var(--text)}
-  .note{color:var(--muted);font-size:13.5px}
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#000; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989f;
+      --line:#2c2c2e; --pill:#2c2c2e; --shadow:0 10px 30px rgba(0,0,0,.5); }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:680px;margin:0 auto;padding:env(safe-area-inset-top,0px) 20px 0}
+
+  .home-head{display:flex;align-items:flex-end;justify-content:space-between;padding:26px 0 6px}
+  .home-head .date{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+  .home-head h1{font-size:34px;font-weight:800;margin:2px 0 0;letter-spacing:-.01em}
+  .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--grad);color:#fff;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+
+  .app-card{display:flex;gap:18px;align-items:flex-start;margin-top:22px}
+  .app-icon{width:112px;height:112px;border-radius:25px;flex:none;display:grid;place-items:center;
+    background:var(--grad);color:#fff;font-size:56px;font-weight:800;box-shadow:var(--shadow)}
+  .app-card h2{font-size:23px;font-weight:800;margin:4px 0 3px}
+  .app-card .author{color:var(--sub);font-size:15px;margin:0}
+  .app-card .tagline{color:var(--sub);font-size:13.5px;margin:6px 0 0;line-height:1.55}
+  .get{flex:none;background:var(--pill);color:var(--blue);font-weight:800;font-size:14px;
+    border-radius:999px;padding:7px 20px;min-height:32px;display:inline-grid;place-items:center}
+  .get:active{opacity:.6}
+  .get.solid{background:var(--blue);color:#fff;padding:9px 34px;font-size:15px}
+  .actions{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .actions .alt{font-size:14px;font-weight:600}
+
+  .info-strip{display:flex;margin:26px 0 4px;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:14px 0}
+  .info-strip div{flex:1;text-align:center;padding:0 4px}
+  .info-strip div+div{border-left:1px solid var(--line)}
+  .info-strip small{display:block;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.05em}
+  .info-strip b{display:block;font-size:16px;margin-top:3px}
+  .info-strip span{display:block;font-size:11px;color:var(--sub);margin-top:1px}
+
+  .sec-head{margin:32px 0 4px}
+  .sec-head h2{font-size:22px;font-weight:800;margin:0}
+  .sec-head p{font-size:13.5px;color:var(--sub);margin:5px 0 0;line-height:1.55}
+
+  .segmented{display:flex;background:var(--card);border-radius:12px;padding:3px;margin:16px 0 6px}
+  .segmented button{flex:1;border:0;background:none;color:var(--text);font:inherit;
+    font-size:15px;font-weight:600;border-radius:9px;padding:8px 0;min-height:38px;cursor:pointer}
+  .segmented button.on{background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.14);font-weight:700}
+  @media (prefers-color-scheme:dark){
+    .segmented button.on{background:#48484a}
+  }
+
+  .steps{display:none}
+  .steps.on{display:block}
+  .step{display:flex;gap:16px;align-items:center;padding:18px 2px;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .art{width:72px;height:72px;flex:none;border-radius:18px;background:var(--card);
+    display:grid;place-items:center}
+  .step .art svg{width:44px;height:44px}
+  .step .num{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.12em}
+  .step h3{font-size:16.5px;font-weight:700;margin:2px 0 3px}
+  .step p{font-size:13.5px;color:var(--sub);margin:0;line-height:1.6}
+  .step p b{color:var(--text)}
+
+  .note{background:var(--card);border-radius:18px;padding:16px 18px;margin:22px 0 0;
+    font-size:13.5px;color:var(--sub);line-height:1.65}
   .note b{color:var(--text)}
-  footer{margin-top:42px;color:var(--muted);font-size:13px;text-align:center}
-  footer a{color:#c9c8ff}
+
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--sub);text-align:center;line-height:1.7}
 </style>
 </head>
 <body>
-<main>
-  <div class="brand">
-    <div class="logo">L</div>
+<main class="wrap">
+  <header class="home-head">
     <div>
-      <h1>Lstore 官方下載中心</h1>
-      <p class="sub">lcy 開發 · 免費遊戲商店</p>
+      <div class="date">官方下載中心</div>
+      <h1>下載 Lstore</h1>
     </div>
+    <div class="avatar">L</div>
+  </header>
+
+  <section class="app-card">
+    <div class="app-icon">L</div>
+    <div>
+      <h2>Lstore</h2>
+      <p class="author">lcy</p>
+      <p class="tagline">把商店裝到主畫面，點開就能逛、就能玩。所有遊戲都在裡面下載。</p>
+      <div class="actions">
+        <a class="get solid" id="primary-btn" href="profiles/lstore.mobileconfig">取得</a>
+        <a class="alt" id="secondary-btn" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/v1.0/Lstore.apk">Android 版</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-strip">
+    <div><small>版本</small><b>1.0</b><span>正式版</span></div>
+    <div><small>大小</small><b>21 KB</b><span>Android APK</span></div>
+    <div><small>平台</small><b>iOS · Android</b><span>免費下載</span></div>
   </div>
 
-  <p class="hero">把 <b>Lstore</b> 安裝到手機主畫面，點開就能逛商店、玩所有遊戲。iOS 用<b>描述檔</b>安裝，Android 用 <b>APK</b> 安裝。</p>
-
   <section>
-    <h2>安裝 Lstore</h2>
-    <div class="grid">
-      <div class="card" id="ios-card">
-        <h3>iPhone / iPad<span class="badge">你的裝置</span></h3>
-        <p>下載描述檔後到「設定」完成安裝，主畫面會出現 Lstore 圖示，全螢幕開啟商店。</p>
-        <a class="btn" href="profiles/lstore.mobileconfig">下載 iOS 描述檔</a>
+    <div class="sec-head">
+      <h2>安裝步驟</h2>
+      <p>選你的手機，跟著三步做就好。</p>
+    </div>
+
+    <div class="segmented" role="tablist">
+      <button id="tab-ios" type="button">iPhone / iPad</button>
+      <button id="tab-android" type="button">Android</button>
+    </div>
+
+    <div class="steps" id="steps-ios">
+      <div class="step">
+        <div class="art">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#007aff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="5" width="20" height="38" rx="5"/>
+            <path d="M24 15v12m0 0l-5-5m5 5l5-5"/>
+            <path d="M19 35h10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="num">STEP 1</div>
+          <h3>下載描述檔</h3>
+          <p>用 <b>Safari</b> 開這個頁面，點上方「取得」，再點<b>允許</b>。</p>
+        </div>
       </div>
-      <div class="card" id="android-card">
-        <h3>Android<span class="badge">你的裝置</span></h3>
-        <p>下載 APK 後直接安裝，Lstore 會像一般 App 一樣出現在主畫面。版本 v1.0，約 21 KB。</p>
-        <a class="btn" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/v1.0/Lstore.apk">下載 Android APK</a>
+      <div class="step">
+        <div class="art">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#5e5ce6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="6.5"/>
+            <path d="M24 7v6M24 35v6M7 24h6M35 24h6M12 12l4.2 4.2M31.8 31.8L36 36M36 12l-4.2 4.2M16.2 31.8L12 36"/>
+          </svg>
+        </div>
+        <div>
+          <div class="num">STEP 2</div>
+          <h3>到「設定」安裝</h3>
+          <p>打開<b>「設定」</b>，點最上方<b>「已下載描述檔」</b>，再點右上角<b>「安裝」</b>並輸入手機密碼。</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>直接在瀏覽器玩</h3>
-        <p>不用安裝，開啟 Lstore 商店頁就能立刻遊玩全部遊戲。</p>
-        <a class="btn secondary" href="./">開啟 Lstore 商店</a>
+      <div class="step">
+        <div class="art">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#ff6482" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="10" width="28" height="28" rx="8"/>
+            <path d="M19 18v12h10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="num">STEP 3</div>
+          <h3>回到主畫面</h3>
+          <p>主畫面會出現 <b>Lstore</b> 圖示，點開就是商店。下載後請在 <b>8 分鐘內</b>安裝，逾時重新下載即可。</p>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section>
-    <h2>單獨下載每一款遊戲</h2>
-    <div class="games" id="games"></div>
-    <p class="note" style="margin-top:12px">想一次裝好全部 6 款？<a class="chip" href="profiles/all-games.mobileconfig">下載「全部遊戲」iOS 描述檔</a></p>
-  </section>
+    <div class="steps" id="steps-android">
+      <div class="step">
+        <div class="art">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#007aff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="5" width="20" height="38" rx="5"/>
+            <path d="M24 15v12m0 0l-5-5m5 5l5-5"/>
+            <path d="M19 35h10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="num">STEP 1</div>
+          <h3>下載 APK</h3>
+          <p>點上方「取得」，下載 <b>Lstore.apk</b>（約 21 KB，一下就好）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="art">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#5e5ce6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 6l14 5v11c0 9.5-6 16.5-14 20C16 38.5 10 31.5 10 22V11z"/>
+            <path d="M17.5 24l4.5 4.5L31 19"/>
+          </svg>
+        </div>
+        <div>
+          <div class="num">STEP 2</div>
+          <h3>允許安裝</h3>
+          <p>開啟下載好的 APK，依提示允許瀏覽器<b>「安裝未知應用程式」</b>。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="art">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#ff6482" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="10" width="28" height="28" rx="8"/>
+            <path d="M19 18v12h10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="num">STEP 3</div>
+          <h3>點「安裝」完成</h3>
+          <p>安裝完成後，主畫面就會出現 <b>Lstore</b>，像一般 App 一樣點開就能逛商店。</p>
+        </div>
+      </div>
+    </div>
 
-  <section>
-    <h2>iOS 安裝步驟</h2>
-    <ol>
-      <li>用 <b>Safari</b> 開這個頁面，點「下載 iOS 描述檔」，再點<b>允許</b>。</li>
-      <li>打開<b>「設定」</b>，點最上方<b>「已下載描述檔」</b>。</li>
-      <li>點右上角<b>「安裝」</b>，輸入手機密碼，再點一次<b>「安裝」</b>。</li>
-      <li>回到主畫面，點 Lstore 圖示開始玩。下載後請在 8 分鐘內安裝，逾時要重新下載。</li>
-    </ol>
-    <p class="note"><b>關於「未驗證」：</b>描述檔尚未簽署，iOS 會顯示未驗證，這是正常標示。這個描述檔只在主畫面加入圖示，不會修改系統設定，隨時可以長按圖示移除，或到「設定 → 一般 → VPN 與裝置管理」移除描述檔。</p>
-  </section>
-
-  <section>
-    <h2>Android 安裝步驟</h2>
-    <ol>
-      <li>在上方點「下載 Android APK」。</li>
-      <li>開啟下載好的 APK，依提示允許瀏覽器「安裝未知應用程式」。</li>
-      <li>點<b>「安裝」</b>，完成後主畫面就會出現 Lstore。</li>
-    </ol>
+    <p class="note" id="ios-note"><b>關於「未驗證」：</b>描述檔尚未簽署，iOS 會顯示未驗證，這是正常標示。它只在主畫面加入圖示，不會修改系統設定，隨時可以長按圖示移除。</p>
   </section>
 
   <footer>
-    Lstore · <a href="./">回到商店</a> · 遊戲內容需要網路連線，更新會自動生效，不必重新安裝。
+    Lstore · <a href="./">回到商店</a><br>
+    遊戲內容需要網路連線，更新會自動生效，不必重新安裝。
   </footer>
 </main>
 <script>
-var GAMES = [
-  {id:"cyparty", name:"cyparty", tag:"3D 瑪利歐派對式大富翁", icon:"cy", color:"#f59e0b",
-   play:"https://lcylcylcy-lcy.github.io/cy-party/"},
-  {id:"ailing", name:"艾陵模擬器", tag:"當 218 班導艾陵，判決全班", icon:"艾陵", color:"#16a34a",
-   play:"https://lcylcylcy-lcy.github.io/ailing-simulator/"},
-  {id:"218fs", name:"218FS", tag:"218 家族攜手闖關的動作 Roguelite", icon:"218", color:"#dc2626",
-   play:"https://lcylcylcy-lcy.github.io/218FS/"},
-  {id:"momolove", name:"戀與深川", tag:"3D 互動戀愛模擬器", icon:"戀", color:"#db2777",
-   play:"https://lcylcylcy-lcy.github.io/momolove/"},
-  {id:"osega", name:"Osega", tag:"橫屏節奏遊戲，譜面無限", icon:"Os", color:"#2563eb",
-   play:"https://lcylcylcy-lcy.github.io/osega/"},
-  {id:"pvz218", name:"218PVZ", tag:"218 家族變身植物，守住家園", icon:"PVZ", color:"#65a30d",
-   play:"https://lcylcylcy-lcy.github.io/PVZ218/"}
-];
-var box = document.getElementById("games");
-GAMES.forEach(function(g){
-  var el = document.createElement("div");
-  el.className = "game";
-  el.innerHTML =
-    '<div class="icon" style="background:' + g.color + '">' + g.icon + '</div>' +
-    '<div class="meta"><div class="name">' + g.name + '</div>' +
-    '<div class="tag">' + g.tag + '</div>' +
-    '<div class="actions">' +
-      '<a class="chip" href="profiles/' + g.id + '.mobileconfig">iOS 下載</a>' +
-      '<a class="chip" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/v1.0/' + g.id + '.apk">Android 下載</a>' +
-      '<a class="chip play" href="' + g.play + '">立即遊玩</a>' +
-    '</div></div>';
-  box.appendChild(el);
-});
-var ua = navigator.userAgent || "";
-if (/iPhone|iPad|iPod/.test(ua)) document.getElementById("ios-card").classList.add("recommended");
-if (/Android/.test(ua)) document.getElementById("android-card").classList.add("recommended");
+var IOS_URL = "profiles/lstore.mobileconfig";
+var ANDROID_URL = "https://github.com/lcylcylcy-lcy/Lstore/releases/download/v1.0/Lstore.apk";
+var primary = document.getElementById("primary-btn");
+var secondary = document.getElementById("secondary-btn");
+var tabIos = document.getElementById("tab-ios");
+var tabAndroid = document.getElementById("tab-android");
+var stepsIos = document.getElementById("steps-ios");
+var stepsAndroid = document.getElementById("steps-android");
+var iosNote = document.getElementById("ios-note");
+
+function select(platform){
+  var ios = platform === "ios";
+  tabIos.classList.toggle("on", ios);
+  tabAndroid.classList.toggle("on", !ios);
+  stepsIos.classList.toggle("on", ios);
+  stepsAndroid.classList.toggle("on", !ios);
+  iosNote.style.display = ios ? "" : "none";
+  primary.href = ios ? IOS_URL : ANDROID_URL;
+  secondary.href = ios ? ANDROID_URL : IOS_URL;
+  secondary.textContent = ios ? "Android 版" : "iPhone 版";
+}
+tabIos.addEventListener("click", function(){ select("ios"); });
+tabAndroid.addEventListener("click", function(){ select("android"); });
+select(/Android/i.test(navigator.userAgent || "") ? "android" : "ios");
 </script>
 </body>
 </html>
