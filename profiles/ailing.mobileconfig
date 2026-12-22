@@ -1501,7 +1501,7 @@ TkSuQmCC</data>
 			<key>PayloadUUID</key>
 			<string>7D6E194D-B291-57CB-9AF6-2BADF5376DE5</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -1523,6 +1523,6 @@ TkSuQmCC</data>
 	<key>PayloadUUID</key>
 	<string>BD61210C-47FE-5715-932E-1B358808118A</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>

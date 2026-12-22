@@ -860,7 +860,7 @@ gg==</data>
 			<key>PayloadUUID</key>
 			<string>4E624922-8312-574F-83B9-508E7D71134D</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -882,6 +882,6 @@ gg==</data>
 	<key>PayloadUUID</key>
 	<string>C34DD495-EF57-5FAE-8AAE-CA0366AC1A61</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>

@@ -1020,7 +1020,7 @@ RK5CYII=</data>
 			<key>PayloadUUID</key>
 			<string>1C4E6F20-E84D-54EC-90E5-6384B6E12445</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -1042,6 +1042,6 @@ RK5CYII=</data>
 	<key>PayloadUUID</key>
 	<string>5A11B256-3A7F-5FC5-B93E-7A8E47D6FB36</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>

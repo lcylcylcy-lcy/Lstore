@@ -1020,7 +1020,7 @@ RK5CYII=</data>
 			<key>PayloadUUID</key>
 			<string>1C4E6F20-E84D-54EC-90E5-6384B6E12445</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -2523,7 +2523,7 @@ TkSuQmCC</data>
 			<key>PayloadUUID</key>
 			<string>7D6E194D-B291-57CB-9AF6-2BADF5376DE5</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -4013,7 +4013,7 @@ e+t+/T/dPkXs2rAq7gAAAABJRU5ErkJggg==</data>
 			<key>PayloadUUID</key>
 			<string>3D8B6435-65A6-5EE7-93B6-22F20332D4EB</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -5384,7 +5384,7 @@ Yy0nJUIAAAAASUVORK5CYII=</data>
 			<key>PayloadUUID</key>
 			<string>6784CDC8-3006-5E02-ABA8-6F63B836AFF2</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -6246,7 +6246,7 @@ gg==</data>
 			<key>PayloadUUID</key>
 			<string>4E624922-8312-574F-83B9-508E7D71134D</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -7554,7 +7554,7 @@ eSDg30kf/n8D4/cQa+YGj08AAAAASUVORK5CYII=</data>
 			<key>PayloadUUID</key>
 			<string>DE188977-DB1B-5C64-9504-DA3BFF9D75EB</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -7576,6 +7576,6 @@ eSDg30kf/n8D4/cQa+YGj08AAAAASUVORK5CYII=</data>
 	<key>PayloadUUID</key>
 	<string>B538143E-BBB4-51A8-9CED-0C69667A7384</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>

@@ -1369,7 +1369,7 @@ Yy0nJUIAAAAASUVORK5CYII=</data>
 			<key>PayloadUUID</key>
 			<string>6784CDC8-3006-5E02-ABA8-6F63B836AFF2</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -1391,6 +1391,6 @@ Yy0nJUIAAAAASUVORK5CYII=</data>
 	<key>PayloadUUID</key>
 	<string>09AC7A16-ACAF-5214-AEFF-2E0C60513CD1</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>

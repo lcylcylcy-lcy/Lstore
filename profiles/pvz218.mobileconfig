@@ -1306,7 +1306,7 @@ eSDg30kf/n8D4/cQa+YGj08AAAAASUVORK5CYII=</data>
 			<key>PayloadUUID</key>
 			<string>DE188977-DB1B-5C64-9504-DA3BFF9D75EB</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -1328,6 +1328,6 @@ eSDg30kf/n8D4/cQa+YGj08AAAAASUVORK5CYII=</data>
 	<key>PayloadUUID</key>
 	<string>B7ED113D-8A92-55E9-898E-28D2AB705452</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>

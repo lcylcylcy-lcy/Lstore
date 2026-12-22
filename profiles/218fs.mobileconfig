@@ -1488,7 +1488,7 @@ e+t+/T/dPkXs2rAq7gAAAABJRU5ErkJggg==</data>
 			<key>PayloadUUID</key>
 			<string>3D8B6435-65A6-5EE7-93B6-22F20332D4EB</string>
 			<key>PayloadVersion</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
@@ -1510,6 +1510,6 @@ e+t+/T/dPkXs2rAq7gAAAABJRU5ErkJggg==</data>
 	<key>PayloadUUID</key>
 	<string>DCB96A61-92B0-507F-B275-CD153A12CCE9</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>1</integer>
 </dict>
 </plist>
