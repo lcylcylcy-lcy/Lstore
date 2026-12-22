@@ -249,10 +249,21 @@
   .sheet-actions button[disabled]{opacity:.4}
   .sheet-hint{text-align:center;color:var(--sub);font-size:12.5px;margin:12px 0 0;line-height:1.6}
   .sheet-toast{text-align:center;color:var(--blue);font-size:13.5px;font-weight:700;min-height:20px;margin:8px 0 0}
+
+  .dl-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .dl-btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff!important;font-weight:800;
+    padding:9px 20px;border-radius:999px;font-size:15px}
+  .dl-btn.alt{background:var(--pill);color:var(--blue)!important}
+  .dl-note{font-size:12px;color:var(--sub);margin-top:8px}
+  .get-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);
+    border-radius:18px;padding:14px 16px;margin:14px 0 4px;color:var(--text)!important;box-shadow:var(--shadow)}
+  .get-banner b{font-size:16px}.get-banner span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+  .get-banner .go{background:var(--blue);color:#fff;font-weight:800;padding:7px 16px;border-radius:999px;flex:none}
 </style>
 </head>
 <body>
-<main class="wrap" id="app"></main>
+<main class="wrap" id="app"><div style="padding:80px 0;text-align:center;color:var(--sub);font-weight:700">Lstore 載入中…</div></main>
+<noscript><div style="padding:40px 20px;text-align:center">請開啟 JavaScript 才能使用 Lstore。</div></noscript>
 
 
 <div class="sheet-back hidden" id="share-sheet" role="dialog" aria-modal="true" aria-label="生成分享圖">
@@ -393,6 +404,20 @@ function rowHTML(g){
     +'<span><span class="get">取得</span><span class="free">免費</span></span></button>';
 }
 
+
+function platform(){var ua=navigator.userAgent||'';
+  if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios';
+  if(/Android/i.test(ua))return 'android'; return 'other';}
+function dlButtons(g){
+  var p=platform(),h='<div class="dl-row">';
+  if(p==='ios')h+='<a class="dl-btn" href="profiles/'+g.id+'.mobileconfig">下載安裝到主畫面</a>';
+  else if(p==='android')h+='<a class="dl-btn" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/games-v1.1/'+g.id+'.apk">下載 Android 版</a>';
+  else h+='<a class="dl-btn" href="download.html">下載 Lstore</a>';
+  h+='<a class="dl-btn alt" href="'+g.play+'" target="_blank" rel="noopener">立即遊玩</a></div>';
+  if(p==='ios')h+='<div class="dl-note">下載後到「設定」最上方完成安裝，8 分鐘內要裝好。</div>';
+  if(p==='android')h+='<div class="dl-note">下載完成後點通知即可安裝；第一次需允許「安裝未知應用程式」。</div>';
+  return h;
+}
 function renderHome(){
   view='home';
   document.title='Lstore';
@@ -409,6 +434,7 @@ function renderHome(){
   h+='<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
     +'<input id="q" type="search" placeholder="搜尋 Lstore 的遊戲" value="'+esc(query)+'"></label>';
 
+  h+='<a class="get-banner" href="download.html"><span><b>把 Lstore 裝到手機</b><span>iPhone 描述檔 / Android APK，點開就能逛、就能玩</span></span><span class="go">取得</span></a>';
   h+='<div class="featured" role="button" tabindex="0" data-open="'+feat.id+'" aria-label="精選遊戲 '+esc(feat.name)+'">'
     +'<div class="art" style="background-image:url('+feat.icon+')"></div><div class="veil"></div>'
     +'<div class="meta"><div class="kicker">精選遊戲</div><h2>'+esc(feat.name)+'</h2>'
@@ -441,7 +467,7 @@ function renderDetail(g){
   h+='<div class="detail-head"><img src="'+g.icon+'" alt="'+esc(g.name)+' 圖示"><div>'
     +'<h1>'+esc(g.name)+'</h1><p class="author">lcy</p>'
     +'<p class="tagline">'+esc(g.tagline)+'</p>'
-    +'<div class="actions"><a class="get solid" href="'+g.play+'" target="_blank" rel="noopener">取得</a>'
+    +'<div class="actions">'
     +'<span class="dots-wrap"><button class="dots-btn" data-dots="1" aria-haspopup="menu" aria-expanded="false" aria-label="更多選項">•••</button>'
     +'<span class="dots-menu hidden" id="dots-menu" role="menu">'
     +'<button role="menuitem" data-menu-act="share" data-id="'+g.id+'">'
@@ -453,7 +479,7 @@ function renderDetail(g){
     +'<a role="menuitem" href="'+g.repo+'" target="_blank" rel="noopener" data-menu-act="repo">'
     +'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>'
     +'<span>GitHub 原始碼</span></a>'
-    +'</span></span></div>'
+    +'</span></span></div>'+dlButtons(g)
     +'</div></div>';
 
   h+='<div class="info-strip">'
@@ -941,7 +967,16 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){ closeShare(); closeDotsMenu(); }
 });
 
-route();
+function bootFallback(){
+  try{
+    app.innerHTML='<div class="home-head"><div><h1>Lstore</h1></div></div>'
+      +GAMES.map(rowHTML).join('')
+      +'<p style="color:var(--sub);font-size:13px;padding:16px 0">頁面載入異常，已切換簡易模式。<a href="download.html">下載 Lstore</a></p>';
+    setTabs('games');
+  }catch(e){}
+}
+try{ route(); }catch(e){ bootFallback(); }
+setTimeout(function(){ if(!app.innerHTML || app.innerHTML.indexOf('載入中')>=0){ view=null; try{route();}catch(e){bootFallback();} } },2500);
 </script>
 </body>
 </html>
