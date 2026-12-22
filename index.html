@@ -417,7 +417,7 @@ function platform(){var ua=navigator.userAgent||'';
 function dlButtons(g){
   var p=platform(),h='<div class="dl-row">';
   if(p==='ios')h+='<a class="dl-btn" href="profiles/'+g.id+'.mobileconfig">取得</a>';
-  else if(p==='android'){var tag={cyparty:'games-v1.2',osega:'games-v1.2',ailing:'ailing-v1.2',pvz218:'pvz-v1.2'}[g.id]||'games-v1.1';
+  else if(p==='android'){var tag={cyparty:'games-v1.2',osega:'games-v1.2',ailing:'ailing-v1.2',pvz218:'pvz-v1.2','218fs':'games-v1.3',momolove:'games-v1.3'}[g.id]||'games-v1.1';
     h+='<a class="dl-btn" href="https://github.com/lcylcylcy-lcy/Lstore/releases/download/'+tag+'/'+g.id+'.apk">下載</a>';}
   else h+='<a class="dl-btn" href="download.html">取得</a>';
   h+='<a class="dl-btn alt" href="'+g.play+'" target="_blank" rel="noopener">立即遊玩</a></div>';
